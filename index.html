@@ -3,184 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bright Future Coaching - Online Mock Test</title>
+  <title>ExamEdgePrepHub — Class 10 & 12 Online Mock Test Portal</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: #f0f4f8; color: #1e293b; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
-    .app-container { background: #ffffff; width: 100%; max-width: 480px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; }
-    .header { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 20px; text-align: center; }
-    .header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .header p { font-size: 13px; opacity: 0.9; }
-    .content { padding: 22px; }
-    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
-    .input-group { margin-bottom: 16px; }
-    .input-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
-    .input-group input, .input-group select { width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; }
+    body { background: #eef2f6; color: #1e293b; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 14px; }
+    .app-container { background: #ffffff; width: 100%; max-width: 500px; border-radius: 16px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1); overflow: hidden; margin-top: 6px; }
+    
+    /* Header */
+    .header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 20px 18px; text-align: center; }
+    .header-tag { display: inline-block; background: #facc15; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+    .header p { font-size: 13px; opacity: 0.92; }
+
+    .content { padding: 18px; }
+
+    /* Class Tabs */
+    .class-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #f1f5f9; padding: 6px; border-radius: 12px; margin-bottom: 16px; }
+    .tab-btn { padding: 11px; border: none; border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer; background: transparent; color: #475569; transition: 0.2s; }
+    .tab-btn.active { background: #1e3a8a; color: #ffffff; box-shadow: 0 3px 8px rgba(30, 58, 138, 0.25); }
+
+    /* Student Name Input */
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase; }
+    .input-group input { width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; }
     .input-group input:focus { border-color: #2563eb; }
-    .btn { width: 100%; padding: 14px; background: #2563eb; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .btn:hover { background: #1d4ed8; }
-    .btn-secondary { background: #e2e8f0; color: #334155; margin-top: 10px; }
-    .btn-secondary:hover { background: #cbd5e1; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
-    .timer { background: #fee2e2; color: #dc2626; font-weight: 700; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
-    .q-count { font-size: 14px; font-weight: 600; color: #475569; }
-    .question-text { font-size: 17px; font-weight: 600; margin-bottom: 18px; line-height: 1.45; }
-    .option { display: block; width: 100%; text-align: left; padding: 13px 15px; margin-bottom: 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #fff; font-size: 15px; cursor: pointer; transition: 0.15s; }
+
+    /* Unlock Status Bar */
+    .unlock-bar { display: flex; justify-content: space-between; align-items: center; background: #fefce8; border: 1px solid #fde047; padding: 10px 12px; border-radius: 10px; margin-bottom: 16px; font-size: 12.5px; }
+    .unlock-bar.unlocked { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .unlock-link { background: #1e3a8a; color: #fff; border: none; padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    /* Test Cards */
+    .section-title { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 10px; }
+    .test-card { border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: 0.15s; background: #fff; }
+    .test-card:hover { border-color: #2563eb; background: #f8fafc; }
+    .test-info h3 { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .test-meta { font-size: 12px; color: #64748b; }
+    .badge-free { display: inline-block; background: #dcfce7; color: #15803d; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 5px; }
+    .badge-pro { display: inline-block; background: #fef3c7; color: #b45309; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-bottom: 5px; }
+    .start-test-btn { background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .start-test-btn.locked { background: #475569; }
+
+    /* Tuition Banner */
+    .tuition-box { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-top: 14px; text-align: center; }
+    .tuition-box h4 { font-size: 14px; color: #1e3a8a; margin-bottom: 4px; }
+    .tuition-box p { font-size: 12.5px; color: #334155; margin-bottom: 10px; line-height: 1.4; }
+    .wa-btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 8px; }
+
+    /* Passcode Modal */
+    .modal-box { background: #f8fafc; border: 2px solid #2563eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .modal-box h3 { font-size: 16px; color: #1e3a8a; margin-bottom: 6px; }
+    .modal-box p { font-size: 13px; color: #475569; margin-bottom: 12px; line-height: 1.4; }
+    .code-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .code-row input { flex: 1; padding: 10px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+    .btn { width: 100%; padding: 13px; background: #2563eb; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: #e2e8f0; color: #334155; }
+
+    /* Quiz Screen */
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+    .timer { background: #fee2e2; color: #dc2626; font-weight: 800; padding: 6px 11px; border-radius: 8px; font-size: 14px; }
+    .q-count { font-size: 13.5px; font-weight: 700; color: #475569; }
+    .question-text { font-size: 16.5px; font-weight: 700; margin-bottom: 16px; line-height: 1.45; color: #0f172a; }
+    .option { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 9px; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #fff; font-size: 14.5px; cursor: pointer; transition: 0.15s; }
     .option:hover { border-color: #2563eb; background: #f8fafc; }
-    .option.selected { border-color: #2563eb; background: #eff6ff; font-weight: 600; color: #1d4ed8; }
-    .nav-btns { display: flex; gap: 10px; margin-top: 18px; }
-    .score-box { text-align: center; background: #f8fafc; padding: 20px; border-radius: 12px; margin-bottom: 18px; border: 1px solid #e2e8f0; }
-    .score-num { font-size: 36px; font-weight: 800; color: #16a34a; margin: 6px 0; }
-    .review-item { padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; border-left: 4px solid #cbd5e1; background: #f8fafc; }
+    .option.selected { border-color: #2563eb; background: #eff6ff; font-weight: 700; color: #1d4ed8; }
+    .nav-btns { display: flex; gap: 10px; margin-top: 16px; }
+
+    /* Result Screen */
+    .score-box { text-align: center; background: #f8fafc; padding: 18px; border-radius: 12px; margin-bottom: 14px; border: 1px solid #e2e8f0; }
+    .score-num { font-size: 34px; font-weight: 800; color: #16a34a; margin: 4px 0; }
+    .review-item { padding: 11px; border-radius: 8px; margin-bottom: 9px; font-size: 13px; border-left: 4px solid #cbd5e1; background: #f8fafc; line-height: 1.4; }
     .review-item.correct { border-left-color: #16a34a; background: #f0fdf4; }
     .review-item.wrong { border-left-color: #dc2626; background: #fef2f2; }
-    .footer-note { text-align: center; font-size: 11px; color: #94a3b8; padding: 12px; border-top: 1px solid #f1f5f9; }
+
+    .footer-note { text-align: center; font-size: 11.5px; color: #64748b; padding: 12px; border-top: 1px solid #f1f5f9; background: #f8fafc; }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="app-container">
     <div class="header">
-      <h1>Bright Future Coaching</h1>
-      <p>Class 10 Board Exam — Online Mock Test Portal</p>
+      <span class="header-tag">BOARD EXAM 2027 PORTAL</span>
+      <h1>ExamEdgePrepHub</h1>
+      <p>Class 10 & 12 Online Mock Tests • Instant Result & Answer Key</p>
     </div>
 
+    <!-- HOME SCREEN -->
     <div id="start-screen" class="content">
-      <span class="badge">Live Demo App</span>
-      <h2 style="font-size: 18px; margin-bottom: 8px;">Maths & Science Mock Test</h2>
-      <p style="font-size: 13px; color: #64748b; margin-bottom: 18px;">Total Questions: 10 | Time: 10 Mins | Instant Result & Answer Key</p>
+      <!-- Class Selector -->
+      <div class="class-tabs">
+        <button class="tab-btn active" id="tab-10" onclick="selectClass('10')">Class 10</button>
+        <button class="tab-btn" id="tab-12" onclick="selectClass('12')">Class 12</button>
+      </div>
+
+      <!-- Student Name -->
       <div class="input-group">
         <label>Student Name</label>
         <input type="text" id="student-name" placeholder="Apna naam likhein..." />
       </div>
-      <div class="input-group">
-        <label>Select Class / Batch</label>
-        <select id="student-batch">
-          <option value="Class 10 - Morning Batch">Class 10 - Morning Batch</option>
-          <option value="Class 10 - Evening Batch">Class 10 - Evening Batch</option>
-          <option value="Board Crash Course">Board Crash Course</option>
-        </select>
+
+      <!-- Unlock Status Banner -->
+      <div id="unlock-bar" class="unlock-bar">
+        <span>🔒 <strong>PRO Pack (₹299):</strong> Locked</span>
+        <button class="unlock-link" onclick="toggleModal(true)">Enter Passcode</button>
       </div>
-      <button class="btn" onclick="startQuiz()">Start Mock Test</button>
+
+      <!-- Passcode Modal Box -->
+      <div id="passcode-modal" class="modal-box hidden">
+        <h3>Unlock Full Mock Test Pack (₹299)</h3>
+        <p>Agar aapne ₹299 payment kar di hai toh apna Passcode dalein, ya passcode lene ke liye WhatsApp karein:</p>
+        <div class="code-row">
+          <input type="text" id="passcode-input" placeholder="Passcode dalein..." />
+          <button class="unlock-link" style="padding: 10px 16px;" onclick="unlockPro()">Unlock</button>
+        </div>
+        <p id="code-error" style="color:#dc2626; font-size:12px; font-weight:700; display:none; margin-bottom:8px;">Galat Passcode! Sahi code ke liye WhatsApp karein.</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <a class="wa-btn" href="https://wa.me/919477749761?text=Hello%20ExamEdgePrepHub%2C%20mujhe%20%E2%82%B9299%20Mock%20Test%20Pack%20ka%20Passcode%20chahiye." target="_blank">📲 Get Passcode (₹299)</a>
+          <button onclick="toggleModal(false)" style="background:none; border:none; color:#64748b; font-size:13px; cursor:pointer; font-weight:600;">Close ✕</button>
+        </div>
+      </div>
+
+      <!-- Test List -->
+      <div class="section-title" id="list-heading">Class 10 Available Mock Tests:</div>
+      <div id="test-list-container"></div>
+
+      <!-- Online Tuition Upsell -->
+      <div class="tuition-box">
+        <h4>📐 Maths, Physics & Computer Online Classes</h4>
+        <p>Board Exam ke liye 1-on-1 Doubt Clearing & Crash Batch join karein (Class 10 & 12).</p>
+        <a class="wa-btn" href="https://wa.me/919477749761?text=Hello%20Sir%2C%20mujhe%20Online%20Maths%2FPhysics%2FComputer%20Class%20ki%20details%20chahiye." target="_blank">WhatsApp: 9477749761</a>
+      </div>
     </div>
 
+    <!-- QUIZ SCREEN -->
     <div id="quiz-screen" class="content hidden">
       <div class="top-bar">
-        <span class="q-count" id="q-progress">Question 1 of 10</span>
+        <div>
+          <div id="quiz-title-bar" style="font-size:12px; font-weight:700; color:#1e3a8a;"></div>
+          <span class="q-count" id="q-progress">Question 1 of 10</span>
+        </div>
         <span class="timer" id="timer">10:00</span>
       </div>
       <div class="question-text" id="question-text"></div>
       <div id="options-container"></div>
       <div class="nav-btns">
-        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" style="margin-top:0;">Previous</button>
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">Previous</button>
         <button class="btn" id="next-btn" onclick="nextQuestion()">Next</button>
       </div>
     </div>
 
+    <!-- RESULT SCREEN -->
     <div id="result-screen" class="content hidden">
       <div class="score-box">
-        <p id="res-student" style="font-size: 14px; font-weight: 600; color: #475569;"></p>
+        <p id="res-student" style="font-size: 13.5px; font-weight: 700; color: #475569;"></p>
         <div class="score-num" id="res-score">0 / 10</div>
-        <p id="res-status" style="font-size: 14px; font-weight: 600;"></p>
+        <p id="res-status" style="font-size: 14px; font-weight: 700;"></p>
       </div>
-      <h3 style="font-size: 15px; margin-bottom: 10px;">Answer Key & Solution Review:</h3>
-      <div id="review-container" style="max-height: 240px; overflow-y: auto; margin-bottom: 14px;"></div>
-      <button class="btn" onclick="location.reload()">Retake Test</button>
+
+      <div class="tuition-box" style="margin-bottom: 14px; margin-top: 0;">
+        <h4>Score Improve Karna Chahte Hain?</h4>
+        <p>Full 15 Mock Tests Pack (₹299) ya Maths, Physics & Computer Doubt Class ke liye WhatsApp karein:</p>
+        <a class="wa-btn" href="https://wa.me/919477749761?text=Hello%20Sir%2C%20maine%20ExamEdgePrepHub%20par%20Mock%20Test%20diya.%20Mujhe%20Full%20Pack%20%2F%20Classes%20ki%20details%20chahiye." target="_blank">📲 WhatsApp: 9477749761</a>
+      </div>
+
+      <h3 style="font-size: 14.5px; margin-bottom: 9px;">Answer Key & Solution Review:</h3>
+      <div id="review-container" style="max-height: 250px; overflow-y: auto; margin-bottom: 14px;"></div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="backToHome()">All Tests</button>
+        <button class="btn" onclick="retakeCurrentTest()">Retake Test</button>
+      </div>
     </div>
 
     <div class="footer-note">
-      Demo Web App & Android APK — Custom Institute Branding Available
+      ExamEdgePrepHub • Class 10 & 12 Mock Tests & Online Classes (9477749761)
     </div>
   </div>
 
   <script>
-    const questions = [
-      { q: "1. If the sum of zeroes of quadratic polynomial x² - 5x + k is 5, what is the value of k if product of zeroes is 6?", opts: ["5", "6", "-6", "1"], ans: 1 },
-      { q: "2. Which gas is released when dilute Hydrochloric acid reacts with Zinc metal?", opts: ["Oxygen", "Carbon Dioxide", "Hydrogen", "Nitrogen"], ans: 2 },
-      { q: "3. What is the value of sin² 30° + cos² 30°?", opts: ["0", "0.5", "1", "2"], ans: 2 },
-      { q: "4. The SI unit of electric current is:", opts: ["Volt", "Ohm", "Ampere", "Watt"], ans: 2 },
-      { q: "5. Find the 10th term of the Arithmetic Progression (AP): 2, 7, 12, ...", opts: ["45", "47", "50", "42"], ans: 1 },
-      { q: "6. Which lens is used to correct Myopia (short-sightedness)?", opts: ["Convex lens", "Concave lens", "Bifocal lens", "Cylindrical lens"], ans: 1 },
-      { q: "7. The HCF of 26 and 91 is:", opts: ["7", "13", "26", "182"], ans: 1 },
-      { q: "8. Chemical formula of Plaster of Paris is:", opts: ["CaSO₄ · 2H₂O", "CaSO₄ · ½H₂O", "CaCO₃", "CaOCl₂"], ans: 1 },
-      { q: "9. What is the probability of getting an even number when a fair die is thrown once?", opts: ["1/6", "1/3", "1/2", "2/3"], ans: 2 },
-      { q: "10. Which part of the human brain controls balance and posture of the body?", opts: ["Cerebrum", "Medulla", "Cerebellum", "Pons"], ans: 2 }
-    ];
-
+    const PASSCODE = "EDGE2027";
+    let selectedClass = "10";
+    let isUnlocked = localStorage.getItem("examedge_pro_2027") === "true";
+    let currentTest = null;
     let currentIdx = 0;
-    let userAnswers = new Array(questions.length).fill(null);
+    let userAnswers = [];
     let timeLeft = 600;
-    let timerInterval;
+    let timerInterval = null;
 
-    function startQuiz() {
-      const name = document.getElementById('student-name').value.trim() || "Demo Student";
-      const batch = document.getElementById('student-batch').value;
-      document.getElementById('res-student').innerText = `${name} (${batch})`;
-      document.getElementById('start-screen').classList.add('hidden');
-      document.getElementById('quiz-screen').classList.remove('hidden');
-      renderQuestion();
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-        const secs = String(timeLeft % 60).padStart(2, '0');
-        document.getElementById('timer').innerText = `${mins}:${secs}`;
-        if (timeLeft <= 0) submitQuiz();
-      }, 1000);
-    }
+    // MOCK TEST BANK (Aap isi format mein naye tests aasaani se add kar sakte hain)
+    const testBank = [
+      // ================= CLASS 10 TESTS =================
+      {
+        id: "c10_demo",
+        cls: "10",
+        title: "Test 1: Maths & Science Mixed Demo",
+        subject: "Maths & Science • 10 Qs • 10 Mins",
+        timeMins: 10,
+        isPro: false,
+        questions: [
+          { q: "1. If the sum of zeroes of quadratic polynomial x² - 5x + k is 5 and product is 6, find k:", opts: ["5", "6", "-6", "1"], ans: 1 },
+          { q: "2. Which gas is released when dilute Hydrochloric acid reacts with Zinc metal?", opts: ["Oxygen", "Carbon Dioxide", "Hydrogen", "Nitrogen"], ans: 2 },
+          { q: "3. What is the value of sin² 30° + cos² 30°?", opts: ["0", "0.5", "1", "2"], ans: 2 },
+          { q: "4. The SI unit of electric current is:", opts: ["Volt", "Ohm", "Ampere", "Watt"], ans: 2 },
+          { q: "5. Find the 10th term of the AP: 2, 7, 12, ...", opts: ["45", "47", "50", "42"], ans: 1 },
+          { q: "6. Which lens is used to correct Myopia (short-sightedness)?", opts: ["Convex lens", "Concave lens", "Bifocal lens", "Cylindrical lens"], ans: 1 },
+          { q: "7. The HCF of 26 and 91 is:", opts: ["7", "13", "26", "182"], ans: 1 },
+          { q: "8. Chemical formula of Plaster of Paris is:", opts: ["CaSO₄ · 2H₂O", "CaSO₄ · ½H₂O", "CaCO₃", "CaOCl₂"], ans: 1 },
+          { q: "9. Probability of getting an even number when a fair die is thrown once:", opts: ["1/6", "1/3", "1/2", "2/3"], ans: 2 },
+          { q: "10. Which part of the human brain controls posture and balance?", opts: ["Cerebrum", "Medulla", "Cerebellum", "Pons"], ans: 2 }
+        ]
+      },
+      {
+        id: "c10_math1",
+        cls: "10",
+        title: "Test 2: Class 10 Mathematics — Board Set 1",
+        subject: "Mathematics • 10 Qs • 15 Mins",
+        timeMins: 15,
+        isPro: true,
+        questions: [
+          { q: "1. The pair of equations x + 2y = 5 and -3x - 6y + 15 = 0 has:", opts: ["Unique solution", "No solution", "Infinitely many solutions", "Two solutions"], ans: 2 },
+          { q: "2. If tan A = 4/3, then the value of sin A is:", opts: ["3/5", "4/5", "3/4", "5/4"], ans: 1 },
+          { q: "3. Distance of point P(3, -4) from the origin is:", opts: ["7 units", "1 unit", "5 units", "25 units"], ans: 2 },
+          { q: "4. Discriminant of the quadratic equation 2x² - 4x + 3 = 0 is:", opts: ["-8", "8", "40", "0"], ans: 0 },
+          { q: "5. How many tangents can a circle have from an external point?", opts: ["1", "2", "Infinite", "0"], ans: 1 },
+          { q: "6. If the perimeter and area of a circle are numerically equal, its radius is:", opts: ["2 units", "π units", "4 units", "7 units"], ans: 0 },
+          { q: "7. Volume of a sphere of radius r is:", opts: ["4πr²", "4/3 πr³", "2/3 πr³", "1/3 πr²h"], ans: 1 },
+          { q: "8. Empirical relationship between Mean, Median and Mode is:", opts: ["Mode = 3 Median - 2 Mean", "Mode = 2 Median - 3 Mean", "Median = 3 Mode - 2 Mean", "Mean = 3 Median - 2 Mode"], ans: 0 },
+          { q: "9. Sum of first 20 natural numbers is:", opts: ["190", "200", "210", "400"], ans: 2 },
+          { q: "10. Value of 2 tan² 45° + cos² 30° - sin² 60° is:", opts: ["0", "1", "2", "3"], ans: 2 }
+        ]
+      },
+      {
+        id: "c10_sci1",
+        cls: "10",
+        title: "Test 3: Class 10 Science — Board Set 1",
+        subject: "Physics, Chem & Bio • 10 Qs • 15 Mins",
+        timeMins: 15,
+        isPro: true,
+        questions: [
+          { q: "1. What is the pH value of pure water at 25°C?", opts: ["0", "7", "14", "1"], ans: 1 },
+          { q: "2. Focal length of a plane mirror is:", opts: ["Zero", "25 cm", "Infinity", "-1 cm"], ans: 2 },
+          { q: "3. Which metal is liquid at room temperature?", opts: ["Sodium", "Mercury", "Iron", "Magnesium"], ans: 1 },
+          { q: "4. Breakdown of pyruvate to give CO₂, water and energy takes place in:", opts: ["Cytoplasm", "Mitochondria", "Chloroplast", "Nucleus"], ans: 1 },
+          { q: "5. Commercial unit of electrical energy is:", opts: ["Watt", "Joule", "Kilowatt-hour (kWh)", "Volt"], ans: 2 },
+          { q: "6. General formula of Alkenes is:", opts: ["CₙH₂ₙ₊₂", "CₙH₂ₙ", "CₙH₂ₙ₋₂", "CₙHₙ"], ans: 1 },
+          { q: "7. Which plant hormone promotes cell division?", opts: ["Auxin", "Gibberellin", "Cytokinin", "Abscisic acid"], ans: 2 },
+          { q: "8. Blue colour of clear sky is due to:", opts: ["Reflection of light", "Refraction of light", "Scattering of light", "Dispersion of light"], ans: 2 },
+          { q: "9. An alloy of copper and zinc is called:", opts: ["Bronze", "Brass", "Solder", "Steel"], ans: 1 },
+          { q: "10. In a food chain, which trophic level has maximum energy?", opts: ["Producers", "Primary consumers", "Secondary consumers", "Decomposers"], ans: 0 }
+        ]
+      },
 
-    function renderQuestion() {
-      const item = questions[currentIdx];
-      document.getElementById('q-progress').innerText = `Question ${currentIdx + 1} of ${questions.length}`;
-      document.getElementById('question-text').innerText = item.q;
-      const container = document.getElementById('options-container');
-      container.innerHTML = '';
-      item.opts.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'option' + (userAnswers[currentIdx] === idx ? ' selected' : '');
-        btn.innerText = opt;
-        btn.onclick = () => { userAnswers[currentIdx] = idx; renderQuestion(); };
-        container.appendChild(btn);
-      });
-      document.getElementById('prev-btn').style.visibility = currentIdx === 0 ? 'hidden' : 'visible';
-      document.getElementById('next-btn').innerText = currentIdx === questions.length - 1 ? 'Submit Test' : 'Next';
-    }
-
-    function prevQuestion() {
-      if (currentIdx > 0) { currentIdx--; renderQuestion(); }
-    }
-
-    function nextQuestion() {
-      if (currentIdx < questions.length - 1) {
-        currentIdx++;
-        renderQuestion();
-      } else {
-        submitQuiz();
-      }
-    }
-
-    function submitQuiz() {
-      clearInterval(timerInterval);
-      let score = 0;
-      const reviewDiv = document.getElementById('review-container');
-      reviewDiv.innerHTML = '';
-
-      questions.forEach((item, idx) => {
-        const isCorrect = userAnswers[idx] === item.ans;
-        if (isCorrect) score++;
-        const userText = userAnswers[idx] !== null ? item.opts[userAnswers[idx]] : "Not Attempted";
-        reviewDiv.innerHTML += `
-          <div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
-            <strong>${item.q}</strong><br/>
-            Your Answer: ${userText} | Correct: <strong>${item.opts[item.ans]}</strong>
-          </div>`;
-      });
-
-      document.getElementById('quiz-screen').classList.add('hidden');
-      document.getElementById('result-screen').classList.remove('hidden');
-      document.getElementById('res-score').innerText = `${score} / ${questions.length}`;
-      document.getElementById('res-status').innerText = score >= 7 ? "Excellent Performance!" : "Keep Practicing!";
-      document.getElementById('res-status').style.color = score >= 7 ? "#16a34a" : "#d97706";
-    }
-  </script>
-</body>
-</html>
+      // ================= CLASS 12 TESTS =================
+      {
+        id: "c12_demo",
+        cls: "12",
+        title: "Test 1: Physics, Maths & Computer Demo",
+        subject: "PCM + CS • 10 Qs • 10 Mins",
+        timeMins: 10,
+        isPro: false,
+        questions: [
+          { q: "1. [Physics] SI unit of electric flux is:", opts: ["N·m²/C", "N·C/m²", "V/m", "C/m²"], ans: 0 },
+          { q: "2. [Maths] What is the derivative of sin(x²) with respect to x?", opts: ["cos(x²)", "2x cos(x²)", "-2x cos(x²)", "2 sin(x)"], ans: 1 },
+          { q: "3. [Computer] Which Python keyword is used to define a function?", opts: ["func", "define", "def", "function"], ans: 2 },
+          { q: "4. [Physics] Which phenomenon proves the transverse nature of light waves?", opts: ["Interference", "Diffraction", "Polarisation", "Reflection"], ans: 2 },
+          { q: "5. [Maths] If A is a square matrix of order 3 and |A| = 5, then |adj A| is:", opts: ["5", "15", "25", "125"], ans: 2 },
+          { q: "6. [Computer] Which SQL command is used to remove all rows from a table without deleting its structure?", opts: ["DROP", "DELETE", "REMOVE", "ERASE"], ans: 1 },
+          { q: "7. [Physics] In a p-type semiconductor, majority charge carriers are:", opts: ["Electrons", "Holes", "Protons", "Neutrons"], ans: 1 },
+          { q: "8. [Maths] Value of ∫ eˣ (sin x + cos x) dx is:", opts: ["eˣ cos x + C", "eˣ sin x + C", "-eˣ sin x + C", "eˣ tan x + C"], ans: 1 },
+          { q: "9. [Computer] What will be the output of: print(2 ** 3 ** 2) in Python?", opts: ["64", "512", "12", "18"], ans: 1 },
+          { q: "10. [Physics] Lenz's law is a consequence of the law of conservation of:", opts: ["Charge", "Momentum", "Energy", "Mass"], ans: 2 }
+        ]
+      },
+      {
+        id: "c12_phy_math",
+        cls: "12",
+        title: "Test 2: Class 12 Physics & Maths — Board Set 1",
+        subject: "Physics & Maths • 10 Qs • 15 Mins",
+        timeMins: 15,
+        isPro: true,
+        questions: [
+          { q: "1. [Physics] Two point charges +4q and +q are separated by distance r. Where should a third charge be placed for equilibrium?", opts: ["r/3 from +q", "2r/3 from +q", "r/2 from +q", "r/4 from +4q"], ans: 0 },
+          { q: "2. [Maths] Principal value of sin⁻¹(-1/2) is:", opts: ["π/6", "-π/6", "π/3", "-π/3"], ans: 1 },
+          { q: "3. [Physics] Resistivity of a metallic wire depends on:", opts: ["Length of wire", "Area of cross-section", "Temperature & material", "Shape of wire"], ans: 2 },
+          { q: "4. [Maths] Order and degree of differential equation (d²y/dx²)³ + dy/dx = 0 are:", opts: ["Order 2, Degree 3", "Order 3, Degree 2", "Order 1, Degree 3", "Order 2, Degree 1"], ans: 0 },
+          { q: "5. [Physics] Power factor of a purely inductive AC circuit is:", opts: ["1", "0", "0.5", "Infinity"], ans: 1 },
+          { q: "6. [Maths] If vectors a and b are perpendicular, then a · b equals:", opts: ["1", "-1", "0", "|a||b|"], ans: 2 },
+          { q: "7. [Physics] Energy of a photon of wavelength λ is given by:", opts: ["hc/λ", "hλ/c", "mc²", "h/λ"], ans: 0 },
+          { q: "8. [Maths] Value of ∫₀^(π/2) sin x / (sin x + cos x) dx is:", opts: ["π/2", "π/4", "0", "1"], ans: 1 },
+          { q: "9. [Physics] Angle of 
